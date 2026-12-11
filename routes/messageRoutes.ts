@@ -1,0 +1,19 @@
+import { Router } from "express";
+import {
+  deleteConversation,
+  getConversation,
+  getMessges,
+  getOrCreateConversation,
+  sendMessage,
+} from "../controllers/messageController";
+import upload from "../middlewares/upload";
+
+const messageRouter = Router();
+
+messageRouter.get("/conversations", getConversation);
+messageRouter.get("/conversarions/:conversationId/messages", getMessges);
+messageRouter.get("/conversations/with/:targetUserId", getOrCreateConversation);
+messageRouter.post("/send", upload.single("file"), sendMessage);
+messageRouter.get("/conversations/:conversationsId", deleteConversation);
+
+export default messageRouter;
