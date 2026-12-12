@@ -10,13 +10,14 @@ import { authMiddleware } from "../middlewares/auth";
 
 const userRouter = Router();
 
+userRouter.use(authMiddleware);
 userRouter.get("/", getUsers);
 userRouter.get("/search", searchUsers);
-userRouter.get("/profile", authMiddleware, getProfile);
+userRouter.get("/profile", getProfile);
 userRouter.put(
   "/profile",
   upload.single("avatar"),
-  authMiddleware,
+  // authMiddleware,
   updateProfile,
 );
 
