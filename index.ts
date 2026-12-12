@@ -5,6 +5,9 @@ import connectDB from "./config/db";
 import { clerkMiddleware } from "@clerk/express";
 import userRouter from "./routes/userRoutes";
 import messageRouter from "./routes/messageRoutes";
+import storyRouter from "./routes/storyRoutes";
+import http from "node:http";
+import { initSocketServer } from "./socket/socketManager";
 
 const app = express();
 await connectDB();
@@ -19,6 +22,7 @@ app.get("/", (req, res) => {
 });
 app.use("/api/users", userRouter);
 app.use("/api/messages", messageRouter);
+app.use("/api/stories", storyRouter);
 
 app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
   console.error(error);
@@ -28,13 +32,16 @@ app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
   });
 });
 
-app.listen(PORT, (err) => {
-  if (err) {
-    console.error(`Unable to Start Server Error: ${err}`);
-    process.exit();
-  }
-  console.info(`Server Started at PORT :${PORT} `);
-});
+const server = http.createServer(app);
+initSocketServer(server);
+
+// app.listen(PORT, (err) => {
+//   if (err) {
+//     console.error(`Unable to Start Server Error: ${err}`);
+//     process.exit();
+//   }
+//   console.info(`Server Started at PORT :${PORT} `);
+// });
 
 process.on("SIGINT", (sc) => {
   console.log(`\nShutdown initiated [${sc}]`);

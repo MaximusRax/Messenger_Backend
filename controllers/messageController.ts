@@ -4,6 +4,7 @@ import Conversation from "../models/Conversation";
 import { type Response } from "express";
 import { Readable } from "node:stream";
 import Message from "../models/Message";
+import { handleConversationEvent } from "../socket/socketManager";
 
 async function findConversation(userId: string, otherId: string) {
   return Conversation.findOne({
@@ -118,7 +119,7 @@ export const sendMessage = async (req: AuthRequest, res: Response) => {
       const result = await uploadPromise;
       mediaUrl = result.secure_url;
     } catch (error) {
-      console.error("Avatar Upload Error: ", error);
+      console.error("Media Upload Error: ", error);
       res.status(500).json({ success: false, message: "Media upload failed" });
     }
   }
@@ -200,6 +201,13 @@ export const deleteConversation = async (req: AuthRequest, res: Response) => {
       });
       return;
     }
+
+    await handleConversationEvent(userId, String(conversationId), {
+      type: "chat_deleted",
+      conversationId,
+    });
+
+    await Message.deleteMany({ conversationId });
 
     await Conversation.findByIdAndDelete(conversation);
 

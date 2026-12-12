@@ -16,4 +16,5 @@ messageRouter.get("/conversations/with/:targetUserId", getOrCreateConversation);
 messageRouter.post("/send", upload.single("file"), sendMessage);
 messageRouter.get("/conversations/:conversationsId", deleteConversation);
 
+messageRouter.delete("/conversations/:conversationId", deleteConversation);
 export default messageRouter;
