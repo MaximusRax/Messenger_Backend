@@ -34,7 +34,7 @@ app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
 
 const server = http.createServer(app);
 initSocketServer(server);
-
+server.listen(PORT);
 // app.listen(PORT, (err) => {
 //   if (err) {
 //     console.error(`Unable to Start Server Error: ${err}`);
@@ -42,7 +42,6 @@ initSocketServer(server);
 //   }
 //   console.info(`Server Started at PORT :${PORT} `);
 // });
-
 process.on("SIGINT", (sc) => {
   console.log(`\nShutdown initiated [${sc}]`);
 

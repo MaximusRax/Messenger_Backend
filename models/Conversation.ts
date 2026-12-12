@@ -17,7 +17,7 @@ const ConversationSchema = new Schema<IConversation>(
 
 ConversationSchema.index({ participants: 1 });
 
-const Conversation: Model<IConversation> = mongoose.model(
+const Conversation = mongoose.model<IConversation>(
   "Conversation",
   ConversationSchema,
 );

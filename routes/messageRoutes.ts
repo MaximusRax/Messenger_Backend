@@ -7,8 +7,10 @@ import {
   sendMessage,
 } from "../controllers/messageController";
 import upload from "../middlewares/upload";
+import { authMiddleware } from "../middlewares/auth";
 
 const messageRouter = Router();
+messageRouter.use(authMiddleware);
 
 messageRouter.get("/conversations", getConversation);
 messageRouter.get("/conversarions/:conversationId/messages", getMessges);

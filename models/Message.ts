@@ -26,6 +26,6 @@ const MessageSchema = new mongoose.Schema<IMessage>(
   { timestamps: true },
 );
 
-const Message: Model<IMessage> = mongoose.model("Message", MessageSchema);
+const Message = mongoose.model<IMessage>("Message", MessageSchema);
 
 export default Message;

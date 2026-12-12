@@ -13,6 +13,6 @@ const StorySchema = new mongoose.Schema<IStory>({
   createdAt: { type: Date, default: Date.now, expires: 86400 },
 });
 
-const Story: Model<IStory> = mongoose.model("Story", StorySchema);
+const Story = mongoose.model<IStory>("Story", StorySchema);
 
 export default Story;
